@@ -126,5 +126,5 @@ if __name__ == "__main__":
     parser.add_argument('-tbs', '--test_batch_size', type=int, default=200, help='batch size for testing')
     args = parser.parse_args()
 
-    path_to_ckpt = "Path to checkpoint"
+    path_to_ckpt = "Path to downloaded checkpoint"
     single_ckpt_run(args, path_to_ckpt)
