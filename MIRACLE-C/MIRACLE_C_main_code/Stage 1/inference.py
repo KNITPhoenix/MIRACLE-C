@@ -7,7 +7,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from sklearn.metrics import roc_curve, roc_auc_score, brier_score_loss, log_loss
 import plotly.express as px
-from model import building_model_clinical
+from model import building_model
 from dataloader import Global_label
 
 def set_seed(seed = 42):
@@ -104,7 +104,7 @@ def single_ckpt_run(args, path_to_ckpt):
     ckpt                = torch.load(f"{path_to_ckpt}", map_location=device)
     test_dataset        = Global_label(split = "test", remarks_file = args.remarks, human = False)
     test_loader         = DataLoader(test_dataset, batch_size = args.test_batch_size, shuffle = False, num_workers = 8, pin_memory = True, collate_fn = custom_collate_fn)
-    model               = building_model_clinical()
+    model               = building_model()
     model.to(device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
