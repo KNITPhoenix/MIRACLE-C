@@ -7,7 +7,7 @@ from torch.utils.data import DataLoader
 from torch.optim import AdamW
 from sklearn.metrics import roc_curve, roc_auc_score, brier_score_loss, log_loss
 import plotly.express as px
-from model import MIRACLE_C, building_model
+from model import building_model
 from loss import Composite_loss
 from dataloader import Global_label
 from sampler import Custom_sampler
@@ -120,15 +120,13 @@ def main():
     parser.add_argument('--no-cuda', action='store_true', default=False, help='disables CUDA training')
     args = parser.parse_args()
 
-    checkpoint_save_path = f"/scratch/sh57680/npj_data/checkpoints/new_model_sigmoid/stage1/{args.model_name}"
+    checkpoint_save_path = f"Path to save trained checkpoints/{args.model_name}"
     os.makedirs(f"{checkpoint_save_path}", exist_ok=True)
     use_cuda       = not args.no_cuda and torch.cuda.is_available()
     device         = torch.device("cuda" if use_cuda else "cpu")
-    # train_kwargs = {'batch_size': args.batch_size, 'shuffle': True}
     test_kwargs    = {'batch_size': args.test_batch_size, 'shuffle': False}
     if use_cuda:
         cuda_kwargs = {'num_workers': 8, 'pin_memory': True}
-        # train_kwargs.update(cuda_kwargs)
         test_kwargs.update(cuda_kwargs)
 
     train_dataset = Global_label(split = "train", remarks_file = args.remarks, human = args.human)
@@ -142,19 +140,10 @@ def main():
     
     loss_fn   = Composite_loss()
     optimizer = AdamW(filter(lambda p: p.requires_grad, model.parameters()), lr=args.lr, weight_decay=args.weight_decay)
-    # scheduler = MultiStepLR(optimizer, milestones=[1, 11, 22, 33, 44], gamma = args.gamma)
-    # scheduler = ReduceLROnPlateau(optimizer, mode="min", factor=0.3, patience=3, min_lr=1e-6)
 
     roc_lst, tar_far_103_lst, tar_far_102_lst, brier_score_lst, logloss_lst, ece_lst = list(), list(), list(), list(), list(), list()
     print("For Epoch 0.................")
     tar_at_far_102, tar_at_far_103, auc_value, brier_score_run, log_loss_run, ece_run = test(model, val_loader, device, 0)
-    # log_writer.add_scalar('AUC/epoch',auc_value,0)
-    # log_writer.add_scalar('LR/epoch',optimizer.param_groups[0]["lr"],0)
-    # log_writer.add_scalar('TAR@FAR0.2/epoch',tar_at_far_102,0)
-    # log_writer.add_scalar('TAR@FAR0.3/epoch',tar_at_far_103,0)
-    # log_writer.add_scalar('Brier Score/epoch',brier_score_run,0)
-    # log_writer.add_scalar('LogLoss/epoch',log_loss_run,0)
-    # log_writer.add_scalar('ECE/epoch',ece_run,0)
 
     for epoch in range(1, args.epochs + 1):
         print(f"running epoch------ {epoch}")
@@ -170,17 +159,6 @@ def main():
         print(f"LogLoss for {epoch}: {log_loss_run}")
         print(f"ECE for {epoch}: {ece_run}")
 
-        # log_writer.add_scalar('AUC/epoch', auc_value, epoch)
-        # log_writer.add_scalar('LR/epoch', optimizer.param_groups[0]["lr"], epoch)
-        # log_writer.add_scalar('TAR@FAR0.2/epoch', tar_at_far_102, epoch)
-        # log_writer.add_scalar('TAR@FAR0.3/epoch', tar_at_far_103, epoch)
-        # log_writer.add_scalar('AvgLoss/epoch', avg_step_loss, epoch)
-        # log_writer.add_scalar('Brier Score/epoch', brier_score_run, epoch)
-        # log_writer.add_scalar('LogLoss/epoch', log_loss_run, epoch)
-        # log_writer.add_scalar('ECE/epoch', ece_run, epoch)
-
-        # scheduler.step(log_loss_run)
-
         is_best_auc     = len(roc_lst) == 0 or auc_value > max(roc_lst)
         is_best_tar03   = len(tar_far_103_lst) == 0 or tar_at_far_103 > max(tar_far_103_lst)
         is_best_tar02   = len(tar_far_102_lst) == 0 or tar_at_far_102 > max(tar_far_102_lst)
@@ -192,7 +170,6 @@ def main():
             checkpoint = {"epoch": epoch,
                             "model_state_dict": model.state_dict(),
                             "optimizer_state_dict": optimizer.state_dict(),
-                            # "scheduler_state_dict": scheduler.state_dict(),
                             "init_lr": args.lr,
                             "train_bs": args.batch_size,
                             "train_remarks": args.remarks,
@@ -208,7 +185,6 @@ def main():
         logloss_lst.append(log_loss_run)
         ece_lst.append(ece_run)
 
-    # log_writer.close()
     print(f"Highest AUC at epoch {roc_lst.index(max(roc_lst)) + 1} epoch with ROC = {max(roc_lst)}")
     print(f"Highest TAR@FAR=0.3 at epoch {tar_far_103_lst.index(max(tar_far_103_lst)) + 1} epoch with TAR = {max(tar_far_103_lst)}")
     print(f"Highest TAR@FAR=0.2 at epoch {tar_far_102_lst.index(max(tar_far_102_lst)) + 1} epoch with TAR = {max(tar_far_102_lst)}")

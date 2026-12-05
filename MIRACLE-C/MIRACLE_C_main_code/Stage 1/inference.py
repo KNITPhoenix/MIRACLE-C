@@ -70,8 +70,7 @@ def custom_collate_fn(batch):
     target_batch    = torch.stack([item[3] for item in batch], dim=0)
     remarks_batch   = torch.stack([item[2] for item in batch], dim=0)
     index_batch     = torch.tensor([item[4] for item in batch], dtype=torch.long)
-    record_id_batch = [item[5] for item in batch]
-    return clinical_batch, radiology_batch, remarks_batch, target_batch, index_batch, record_id_batch
+    return clinical_batch, radiology_batch, remarks_batch, target_batch, index_batch
 
 def test(model, test_loader, device):
     model.eval()
