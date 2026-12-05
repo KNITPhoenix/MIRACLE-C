@@ -27,3 +27,5 @@ In the same codebase, we conducted 3 ablations:
 
 > **Note:** ↑ indicates higher is better, and ↓ indicates lower is better.
 > Bold values represent the best reported performance within each ablation study.
+
+Download the trained Stage 3 (BCE only) checkpoint: [Stage 3 (BCE only)](https://drive.google.com/file/d/1iJE1uV6GNl1FZxljmG5WCA01MyQDEMho/view?usp=sharing)
