@@ -31,3 +31,5 @@ The best performance for each metric is highlighted in **bold**.
 | MIRACLE - Temperature (Llama) | 80.84 | 71.03 | 81.31 |
 | MIRACLE - Temperature (OpenBio) | 81.04 | 71.96 | 81.31 |
 | **MIRACLE-C** | **82.85** | **76.64** | **85.05** |
+
+KNITPhoenix/MIRACLE-C/Metric_calculation/Discrimination/roc.png
