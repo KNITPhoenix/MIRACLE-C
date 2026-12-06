@@ -5,10 +5,10 @@ PROJECT_DIR="Write path to your directory"
 IMAGE_NAME="Image Name"
 CONTAINER_NAME="Container Name"
 
-echo "📦 Step 1: Building container image..."
+echo "Step 1: Building container image..."
 podman build -t $IMAGE_NAME .
 
-echo "🚀 Step 2: Running container with GPU access..."
+echo "Step 2: Running container with GPU access..."
 podman run -it --rm \
   --name "$CONTAINER_NAME" \
   --shm-size=8g \
