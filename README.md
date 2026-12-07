@@ -1,2 +1,2 @@
 # MIRACLE-C
-Codebase for submission made to NPJ Digital Surgery: Computer Vision in Procedural Medicine
+Research implementation of MIRACLE-C: adaptive multimodal fusion and calibration-aware learning for postoperative pulmonary complication risk prediction after lung cancer surgery.
