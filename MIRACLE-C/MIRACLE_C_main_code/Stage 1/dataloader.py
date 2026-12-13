@@ -58,4 +58,4 @@ class Global_label(Dataset):
             target_data    = torch.tensor(self.target[idx], dtype=torch.float32)
             record_id      = self.record_ids[idx]
             remark         = torch.load(f"{self.remark_dir}/{str(record_id)}.pt")
-        return clinical_data, radiology_data, remark, target_data, idx
+        return clinical_data, radiology_data, remark, target_data, idx, record_id
