@@ -63,12 +63,13 @@ def custom_collate_fn(batch):
     target_batch    = torch.stack([item[3] for item in batch], dim=0)
     remarks_batch   = torch.stack([item[2] for item in batch], dim=0)
     index_batch     = torch.tensor([item[4] for item in batch], dtype=torch.long)
-    return clinical_batch, radiology_batch, remarks_batch, target_batch, index_batch
+    record_batch    = torch.tensor([item[5] for item in batch], dtype=torch.long)
+    return clinical_batch, radiology_batch, remarks_batch, target_batch, index_batch, record_batch
 
 def train(model, train_loader, device, optimizer, pauc_loss):
     model.train()
     step_losses = list()
-    for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch) in enumerate(pbar := tqdm(train_loader)):
+    for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch, _) in enumerate(pbar := tqdm(train_loader)):
         clinical_data  = clinical_data.to(device, non_blocking=True)
         radiology_data = radiology_data.to(device, non_blocking=True)
         remark         = remark.to(device, non_blocking=True)
@@ -87,7 +88,7 @@ def test(model, test_loader, device, epoch):
     model.eval()
     all_targets, all_probs = list(), list()
     with torch.no_grad():
-        for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch) in enumerate(pbar := tqdm(test_loader)):
+        for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch, _) in enumerate(pbar := tqdm(test_loader)):
             clinical_data, radiology_data, target_data, remark = clinical_data.to(device, non_blocking=True), radiology_data.to(device, non_blocking=True), target_data.to(device, non_blocking=True), remark.to(device, non_blocking=True)
             pred_logit                                         = model((clinical_data, radiology_data, remark))
             probs                                              = torch.sigmoid(pred_logit)
