@@ -25,14 +25,36 @@ MIRACLE-C integrates 17 structured preoperative clinical variables, 113 CT deriv
 
 ## Reproducibility levels
 
-1. **Software smoke test (public):** use `synthetic_examples/` to verify schemas, collate interfaces, and a model forward pass. This does **not** reproduce clinical performance.
-2. **Checkpoint evaluation (controlled data):** authorized researchers must obtain the exact preprocessed cohort, saved embeddings, and corresponding checkpoints; manual local path configuration is needed.
-3. **Full study reproduction (controlled data):** requires the approved patient-level splits, preprocessing details, training seeds and hyperparameters, checkpoint selection, baseline outputs, and statistical scripts. The patient data and prediction files cannot be published by the authors.
+1. **Software smoke test (public):** Use `synthetic_examples/` to verify schemas, collate interfaces and MIRACLE-C's forward pass. This does **not** reproduce clinical performance and reported performance in the paper.
+2. **Checkpoint evaluation (controlled data):** Authorized researchers must obtain the preprocessed cohort, embeddings and corresponding checkpoints (links to which are provided).
+3. **Full study reproduction (controlled data):** Requires the approved patient level splits, preprocessing details, training seeds and hyperparameters, checkpoint selection, baseline outputs and statistical scripts. The patient data and prediction files cannot be published by the authors.
 
-## Installation
+## Getting Started (Environment creation)
 
-Tested software/hardware versions for the paper should be recorded in this section by the authors. The committed `requirements.txt` may contain machine-specific Conda `file:///` entries; do not promise that it installs on a fresh system until verified. Recommended steps:
+The authors used a RedHat server, with 2 Nvidia H100 GPUs, with environments working on podman for the development of MIRACLE-C. However, we provide 2 different ways to create environment as follows:
 
+- If Podman/Docker is available:
+
+```bash
+git clone https://github.com/KNITPhoenix/MIRACLE-C.git
+cd MIRACLE-C
+nano build_image.sh
+"Write the paths of PROJECT_DIR where you are working, IMAGE_NAME you want to create and CONTAINER_NAME you want and then CTRL+X"
+chmod +x build_image.sh
+./build_image.sh
+```
+
+- If working on conda environment or virtual environment:
+
+Conda:
+```bash
+git clone https://github.com/KNITPhoenix/MIRACLE-C.git
+cd MIRACLE-C
+conda create --name MIRACLE-C --file requirements.txt
+conda activate MIRACLE-C
+```
+
+Virtual Environment:
 ```bash
 git clone https://github.com/KNITPhoenix/MIRACLE-C.git
 cd MIRACLE-C
@@ -41,8 +63,6 @@ source .venv/bin/activate  # on Windows: .venv\\Scripts\\activate
 # Install a compatible PyTorch build for your own CPU/CUDA environment.
 # Then install the project's *verified portable* dependencies.
 ```
-
-Use `python --version`, `python -c "import torch; print(torch.__version__)"`, and the specific script's `--help` to record your environment. Never commit access tokens, hospital data, source cohort predictions, or restricted embeddings.
 
 ## Synthetic data and smoke test
 
