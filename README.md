@@ -18,8 +18,7 @@ MIRACLE-C integrates 17 structured preoperative clinical variables, 113 CT deriv
 | [`MIRACLE-C/Ablations/`](MIRACLE-C/Ablations/) | Modality branch and fixed fusion variants ablation|
 | [`Baselines_ML_models/`](Baselines_ML_models/) | LR, GBC, RFC, XGBoost, LightGBM benchmarking scripts |
 | [`MIRACLE_Post_hoc_calibration/`](MIRACLE_Post_hoc_calibration/) | Validation fitted post-hoc methods probability calibration |
-| [`Metric_calculation/`](Metric_calculation/) | Discrimination, calibration, decision-curve analysis |
-
+| [`Metric_calculation/`](Metric_calculation/) | Discrimination, calibration, decision-curve analysis and Subgroup reliability analysis |
 | [`Dockerfile`](Dockerfile), [`build_image.sh`](build_image.sh) | Container setup (requires editing local installation placeholders) |
 
 ## Reproducibility levels
