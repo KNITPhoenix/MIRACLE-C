@@ -10,7 +10,7 @@ import zero
 from huggingface_hub import login
 from huggingface_hub import InferenceClient
 from transformers import AutoTokenizer, AutoModel
-from dataloader import Global_label
+from text_remark_dataloader import Global_label
 login(token = "HF access token here...")
 
 class encode_remark(nn.Module):
@@ -37,13 +37,9 @@ class encode_remark(nn.Module):
         return embeddings.float().detach().cpu()
 
 def custom_collate_fn(batch):
-    clinical_batch  = torch.stack([item[0] for item in batch], dim=0)
-    radiology_batch = torch.stack([item[1] for item in batch], dim=0)
-    target_batch    = torch.stack([item[3] for item in batch], dim=0)
-    remarks_batch   = [item[2] for item in batch]
-    index_batch     = torch.tensor([item[4] for item in batch], dtype=torch.long)
-    record_batch    = [item[5] for item in batch]
-    return clinical_batch, radiology_batch, remarks_batch, target_batch, index_batch, record_batch
+    remarks_batch   = [item[0] for item in batch]
+    record_batch    = [item[1] for item in batch]
+    return remarks_batch, record_batch
 
 if __name__ == "__main__":
     remarks      = "dsr1_32b"
@@ -54,7 +50,7 @@ if __name__ == "__main__":
         dataset      = Global_label(split = eval_mode, remarks_file = remarks)
         loader       = DataLoader(dataset, batch_size = 128, shuffle = False, num_workers = 16, pin_memory = True, collate_fn = custom_collate_fn)
         with torch.no_grad():
-            for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch, record_batch) in enumerate(pbar := tqdm(loader)):
+            for batch_idx, (remark, record_batch) in enumerate(pbar := tqdm(loader)):
                 embeddings = nlp_encoder(remark)
                 for embedding, filename in zip(embeddings, record_batch):
                     torch.save(embedding, f"{path_to_save}/{str(filename)}.pt")
@@ -68,7 +64,7 @@ if __name__ == "__main__":
         dataset      = Global_label(split = eval_mode, remarks_file = remarks)
         loader       = DataLoader(dataset, batch_size = 128, shuffle = False, num_workers = 16, pin_memory = True, collate_fn = custom_collate_fn)
         with torch.no_grad():
-            for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch, record_batch) in enumerate(pbar := tqdm(loader)):
+            for batch_idx, (remark, record_batch) in enumerate(pbar := tqdm(loader)):
                 embeddings = nlp_encoder(remark)
                 for embedding, filename in zip(embeddings, record_batch):
                     torch.save(embedding, f"{path_to_save}/{str(filename)}.pt")
@@ -82,7 +78,7 @@ if __name__ == "__main__":
         dataset      = Global_label(split = eval_mode, remarks_file = remarks)
         loader       = DataLoader(dataset, batch_size = 128, shuffle = False, num_workers = 16, pin_memory = True, collate_fn = custom_collate_fn)
         with torch.no_grad():
-            for batch_idx, (clinical_data, radiology_data, remark, target_data, idx_batch, record_batch) in enumerate(pbar := tqdm(loader)):
+            for batch_idx, (remark, record_batch) in enumerate(pbar := tqdm(loader)):
                 embeddings = nlp_encoder(remark)
                 for embedding, filename in zip(embeddings, record_batch):
                     torch.save(embedding, f"{path_to_save}/{str(filename)}.pt")
