@@ -66,7 +66,7 @@ source .venv/bin/activate  # on Windows: .venv\\Scripts\\activate
 
 ## Synthetic data and smoke test
 
-`synthetic_examples/` is separately distributed as a proposed documentation addition. It uses the **exact schema names** from `dataset/clinical_features.json` and `dataset/radiomics_features.json`; records are generated randomly and independently from patient data. The sample has `Record` and `Target` columns, 17 clinical numeric columns, 113 radiomic columns, and `.pt` remark embeddings with 1024 elements each. Dataset loading still requires setting the local path placeholders in the stage `dataloader.py` files.
+`synthetic_examples/` is separately distributed as a proposed documentation addition. It uses the **exact schema names** from `dataset/clinical_features.json` and `dataset/radiomics_features.json`. Records are generated randomly and independently from patient data. The sample has `Record` and `Target` columns, 17 clinical numeric columns, 113 radiomic columns, and `.pt` remark embeddings with 1024 elements each. Dataset loading still requires setting the local path placeholders in the stage `dataloader.py` files.
 
 ```bash
 python synthetic_examples/smoke_test.py

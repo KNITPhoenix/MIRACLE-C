@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "seed": 20261214,
+  "n_by_split": {
+    "train": 32,
+    "val": 12,
+    "test": 12
+  },
+  "clinical_count": 17,
+  "radiomics_count": 113,
+  "embedding_size": 1024,
+  "note": "No patient records, real CT images, remark representations, patient outcome patterns or published predictions. NOT for clinical research conclusions."
+}
