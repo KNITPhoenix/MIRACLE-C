@@ -15,8 +15,6 @@ RUN apt-get update -y && apt-get install -y --no-install-recommends \
 
 RUN pip install -U pip setuptools wheel packaging ninja
 
-# Force the CUDA-enabled PyTorch 2.2.2 cu121 wheels.
-# This preserves the base image version but repairs the env if anything replaced torch.
 RUN pip uninstall -y torch torchvision torchaudio || true && \
     pip install --no-cache-dir \
       torch==2.2.2 torchvision==0.17.2 torchaudio==2.2.2 \
@@ -31,8 +29,6 @@ RUN pip uninstall -y transformers tokenizers huggingface_hub accelerate || true 
       "huggingface_hub>=0.26.0" \
       "safetensors"
 
-# Build FlashAttention against the installed Torch 2.2.2 + CUDA 12.1.
-# Do NOT use the cu123 prebuilt wheel with this base image.
 RUN pip uninstall -y flash-attn flash_attn || true && \
     FLASH_ATTENTION_FORCE_BUILD=1 MAX_JOBS=4 \
     pip install --no-cache-dir "flash-attn==2.6.1" --no-build-isolation
