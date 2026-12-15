@@ -2,7 +2,7 @@
 
 ### Overview of the files:
 
-- dca.py: Generates DCA metrics table and Clinical decision utility plots for different prevalence
+- dca.py: Computes DCA metrics, generates DCA metrics table and Clinical decision utility plots for different prevalence
 > **Note:** Prevalence ablation on MIRACLE-C was done in this, using dca.py
 
 ### Clinical Decision Utility Performance
