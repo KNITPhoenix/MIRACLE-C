@@ -6,6 +6,8 @@ MIRACLE-C integrates 17 structured preoperative clinical variables, 113 CT deriv
 - partial-AUROC optimization
 - binary cross-entropy with maximum mean calibration error regularization
 
+<img width="14117" height="6977" alt="Figure_1" src="https://github.com/user-attachments/assets/6689ba67-dace-4538-9c19-90ef67e6d9de" />
+
 > **Research software only.** This is not validated for clinical deployment. The retrospective study used one institution and an outcome enriched held-out test split. No independent external validation is done. The released *synthetic* example data contain no patient information and must not be used to interpret published performance.
 
 ## Contents
