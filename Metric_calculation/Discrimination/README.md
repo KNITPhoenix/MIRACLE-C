@@ -4,7 +4,8 @@ Calculates AUROC, TPR(sensitivity)@FPR(1-specificity) = 0.2/0.3
 
 ### Overview of the files:
 
-- metrics.py: Calculates all above metrics for all models
+- [`metrics.py`](metrics.py/): Evaluates AUROC and sensitivity (TPR) at prespecified false-positive rates (FPR 0.20 and 0.30). Discrimination is evaluated on the held-out **outcome-enriched** test set without population-prevalence weighting. These operating points correspond to specificity 80% and 70%, **not** 20% or 30% predicted risk thresholds.
+- [`roc.png`](roc.png/): this curve is a visualization of these analyses, not an independent validation dataset.
 
 ### Discrimination Performance
 
