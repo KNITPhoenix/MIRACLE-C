@@ -78,31 +78,27 @@ python synthetic_examples/smoke_test.py
 
 ## Model and experiment workflow
 
-1. Obtain *approved* preprocessed training/validation/test CSVs, original textual preoperative remarks, and the exact preprocessing parameters. Read [`dataset/README.md`](dataset/README.md).
-2. Generate the frozen 1024-dimensional BioClinical ModernBERT embeddings with `MIRACLE-C/MIRACLE_C_main_code/precompute_remark.py` or use authorized saved embeddings. The text dataset must supply actual text strings, not tensors.
-3. Train Stage 1; pass its selected validation checkpoint into Stage 2; pass Stage 2's selected checkpoint into Stage 3. See [`MIRACLE_C_main_code/README.md`](MIRACLE-C/MIRACLE_C_main_code/README.md).
-4. Evaluate on the held-out test set, including AUROC and TPR at fixed FPR.
-5. Evaluate population-standardized Brier, log-loss, calibration and decision-curve net benefit at the source-cohort PPC prevalence of **812/3094 = 26.24%**, not the outcome-enriched test prevalence of **107/200 = 53.5%**.
-6. Compare against baselines and **validation-fitted** recalibration of the original MIRACLE models. Do not fit recalibration using held-out test labels.
+1. Obtain preprocessed training/validation/test CSVs, original textual preoperative remarks and the exact preprocessing parameters with institutional approval. Read [`dataset/README.md`](dataset/README.md).
+2. Generate the frozen 1024 dimensional BioClinical ModernBERT embeddings with `MIRACLE-C/MIRACLE_C_main_code/precompute_remark.py` or use authorized saved embeddings, if available. The text dataset here must supply actual text strings, not tensors.
+3. Train Stage 1, passing its selected validation checkpoint into Stage 2. Then pass Stage 2's selected checkpoint into Stage 3. See [`MIRACLE_C_main_code/README.md`](MIRACLE-C/MIRACLE_C_main_code/README.md).
+4. Evaluate final Stage 3 checkpoint on the held out test split, including AUROC and TPR at fixed FPR.
+5. Evaluate population standardized Brier, log-loss, calibration and decision curve net benefit at the source cohort PPC prevalence of **812/3094 = 26.24%**, not the outcome enriched test prevalence of **107/200 = 53.5%**.
+6. Compare against baselines and **validation fitted** post-hoc calibration methods of the original MIRACLE models. Do not fit recalibration using held out test splits.
 
 ## Main findings reported in the manuscript
 
 | Metric | MIRACLE-C | Comparator |
 |---|---:|---:|
-| AUROC on held-out test set | 0.8285 | Beta-calibrated MIRACLE–DS: 0.8094 |
-| Population-standardized Brier score | 0.1495 | Beta-calibrated MIRACLE–DS: 0.1605 |
-| Population-standardized net benefit, risk threshold 0.20 | 0.1697 | Logistic regression: 0.1143 |
+| AUROC on held-out test split | 0.8285 | Beta-calibrated MIRACLE–DS: 0.8094 |
+| Population standardized Brier score | 0.1495 | Beta-calibrated MIRACLE–DS: 0.1605 |
+| Population standardized net benefit at risk threshold of 0.20 | 0.1697 | Logistic regression: 0.1143 |
 
-**Important:** Paired differences in AUROC versus the principal comparators were inconclusive. The paired Brier difference versus beta-calibrated MIRACLE–DS was −0.0110 (95% CI −0.0206 to −0.0011). Decision-curve gains are estimated utility, not observed treatment benefit.
+> Note: Authors performed subgroup reliability analysis and failure and error analysis, apart from discrimination, calibration and DCA calculations. Please refer to the manuscript for the full results.
 
 ## Data access and privacy
 
-Clinical records, CT scans, individual radiomics, patient-level labels, actual model predictions, LLM remarks and embeddings are controlled by Roswell Park Comprehensive Cancer Center and **are not publicly redistributed**. The public synthetic example is independent of patient-level data and does not support reproduction of reported clinical statistics. Qualified researchers may seek institutional review and data-use authorization; access is not guaranteed.
-
-## Checkpoints, versioning and citation
-
-Follow the Stage-specific READMEs for checkpoint links. The authors should verify open access to those downloads and record SHA-256 hashes and architecture/configuration information. Create a GitHub release and Zenodo DOI for the exact submission code, then put its permanent identifier here and in the manuscript. Please cite both the new MIRACLE-C manuscript when available and the original published MIRACLE paper (Pandey et al., WACV Workshops 2026) for cohort and conceptual provenance. Do not invent an unpublished DOI.
+Clinical records, CT scans, individual radiomics, patient level labels, actual model predictions, LLM remarks and embeddings are controlled by Roswell Park Comprehensive Cancer Center and **are not publicly redistributed**. The public synthetic example is independent of patient level data and does not support reproduction of reported clinical statistics. Qualified researchers may seek institutional review and data-use authorization. Access is not guaranteed and is conditioned to Roswell Park's judgement.
 
 ## License
 
-See [`LICENSE`](LICENSE) for the **proposed** MIT software license. Do **not** apply this license until all institutional and contributor rights are cleared; the separate licenses of pretrained models, weights, datasets and third-party dependencies remain applicable. No clinical data are included.
+MIRACLE-C is CC-BY-NC 4.0 licensed, as found in the LICENSE file. It is released for academic research / non-commercial use only.
