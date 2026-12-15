@@ -1,0 +1,23 @@
+{
+  "models": {
+    "LGBM": "Path to LGBM probability prediction and groun truth labels on test split",
+    "GBC": "Path to GBC probability prediction and groun truth labels on test split",
+    "XGB": "Path to XGB probability prediction and groun truth labels on test split",
+    "RFC": "Path to RFC probability prediction and groun truth labels on test split",
+    "LR": "Path to Logistic Regression probability prediction and groun truth labels on test split",
+    "MIRACLE_originial_DS": "Path to original MIRACLE-DS probability prediction and groun truth labels on test split",
+    "MIRACLE_originial_Llama": "Path to original MIRACLE-Llama probability prediction and groun truth labels on test split",
+    "MIRACLE_originial_openbio": "Path to original MIRACLE-OpenBioLLM probability prediction and groun truth labels on test split",
+    "MIRACLE_beta_DS": "Path to Beta calibrated MIRACLE-DS probability prediction and groun truth labels on test split",
+    "MIRACLE_beta_Llama": "Path to Beta calibrated MIRACLE-Llama probability prediction and groun truth labels on test split",
+    "MIRACLE_beta_openbio": "Path to Beta calibrated MIRACLE-OpenBioLLM probability prediction and groun truth labels on test split",
+    "MIRACLE_platt_DS": "Path to Platt scaling calibrated MIRACLE-DS probability prediction and groun truth labels on test split",
+    "MIRACLE_platt_Llama": "Path to Platt scaling calibrated MIRACLE-Llama probability prediction and groun truth labels on test split",
+    "MIRACLE_platt_openbio": "Path to Platt scaling calibrated MIRACLE-OpenBioLLM probability prediction and groun truth labels on test split",
+    "MIRACLE_temp_DS": "Path to Temperature scaling over logits MIRACLE-DS probability prediction and groun truth labels on test split",
+    "MIRACLE_temp_Llama": "Path to Temperature scaling over logits MIRACLE-Llama probability prediction and groun truth labels on test splitn",
+    "MIRACLE_temp_openbio": "Path to Temperature scaling over logits MIRACLE-OpenBioLLM probability prediction and groun truth labels on test split",
+    "MIRACLE_C": "Path to MIRACLE-C probability prediction and groun truth labels on test split"
+  },
+  "output_csv": "Path to aligned CSV created for per patient alignment for all models"
+}
