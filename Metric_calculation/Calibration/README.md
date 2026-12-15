@@ -1,4 +1,4 @@
-## Calibration metrics calculation
+## Probability accuracy and calibration
 
 ### Overview of the files:
 
