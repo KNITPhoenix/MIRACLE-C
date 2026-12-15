@@ -1,6 +1,10 @@
-## Branch-wise ablation
+# Modality-branch contribution ablation
 
-### Ablation Study: Contribution of Individual Modalities
+## Ablation Study: Contribution of Individual Modalities
+
+This directory tests the value of combinations of two modalities while keeping the same outcome and train/validation/test partition. Folders `Clinical_Radiomic/`, `Clinical_Remark/`, and `Radiomic_Remark/` identify the retained branches. Individual variant READMEs describe which inputs are used.
+
+## Ablation Results
 
 | Clinical | Radiology | Remark | AUC (%) ↑ | TPR@FPR=0.2 (%) ↑ | TPR@FPR=0.3 (%) ↑ | ECE ↓ | Brier Score ↓ | Log-Loss ↓ |
 |:--------:|:---------:|:------:|:---------:|:-----------------:|:-----------------:|:-----:|:-------------:|:----------:|
