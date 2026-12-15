@@ -4,6 +4,12 @@ import pandas as pd
 import xgboost as xgb
 from sklearn.metrics import roc_auc_score, roc_curve
 
+def tpr_at_fpr(fpr, tpr, target_fpr):
+    valid = np.where(fpr <= target_fpr)[0]
+    if len(valid) == 0:
+        return 0.0
+    return float(np.max(tpr[valid]))
+
 if __name__ == "__main__":
     with open("Path JSON file for clinical features in dataset directory", "r") as js:
             clinical_feat = json.load(js)['clinical_features']
@@ -33,10 +39,8 @@ if __name__ == "__main__":
     y_pred_proba_xgb              = xgb_model.predict_proba(X_test)[:, 1]
     fpr, tpr, roc_thresholds      = roc_curve(y_test, y_pred_proba_xgb)
     auc_value                     = roc_auc_score(y_test, y_pred_proba_xgb)
-    upper_fpr_idx                 = min(i for i, val in enumerate(fpr) if val >= 0.2)
-    tar_at_far_102                = tpr[upper_fpr_idx]
-    upper_fpr_idx                 = min(i for i, val in enumerate(fpr) if val >= 0.3)
-    tar_at_far_103                = tpr[upper_fpr_idx]
+    tar_at_far_102                = tpr_at_fpr(fpr, tpr, 0.2)
+    tar_at_far_103                =tpr_at_fpr(fpr, tpr, 0.3)
 
     prob_dict                 = dict()
     prob_dict['y_pred_proba'] = xgb_model.predict_proba(X_test)[:, 1].tolist()
