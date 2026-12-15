@@ -48,9 +48,10 @@ def bootstrap_auc_ci(gt_prob_lst, pred_prob_lst, labels, n_bootstrap=2000, alpha
 
 def tpr_at_target_fpr(y_true, y_prob, target_fpr=0.2):
     fpr, tpr, _   = roc_curve(y_true, y_prob)
-    upper_fpr_idx = min(i for i, val in enumerate(fpr) if val >= target_fpr)
-    tpr_at_fpr    = tpr[upper_fpr_idx]
-    return tpr_at_fpr
+    valid = np.where(fpr <= target_fpr)[0]
+    if len(valid) == 0:
+        return 0.0
+    return float(np.max(tpr[valid]))
 
 def bootstrap_tpr_at_fpr_ci(gt_prob_lst, pred_prob_lst, labels, target_fpr, n_bootstrap=2000, alpha=0.95, random_state=42):
     bootstrap_tpr_at_fpr_dict = dict()
