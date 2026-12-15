@@ -66,13 +66,15 @@ source .venv/bin/activate  # on Windows: .venv\\Scripts\\activate
 
 ## Synthetic data and smoke test
 
-`synthetic_examples/` is separately distributed as a proposed documentation addition. It uses the **exact schema names** from `dataset/clinical_features.json` and `dataset/radiomics_features.json`. Records are generated randomly and independently from patient data. The sample has `Record` and `Target` columns, 17 clinical numeric columns, 113 radiomic columns, and `.pt` remark embeddings with 1024 elements each. Dataset loading still requires setting the local path placeholders in the stage `dataloader.py` files.
+### Synthetic data
+`synthetic_examples/` is provided as a proxy for the real dataset. It uses the **exact schema names** from `dataset/clinical_features.json` and `dataset/radiomics_features.json`. Records are generated randomly and independently from patient data. The sample has `Record` and `Target` columns, 17 clinical numeric columns, 113 radiomic columns and `.pt` remark embeddings of shape 1024. Dataset loading still requires setting the local path placeholders in the stage `dataloader.py` files, baseline model files, etc.
+
+### Smoke test
+The smoke test checks shapes and model forward execution, **not** accuracy, AUROC, calibration or the scientific conclusions. See [`synthetic_examples/README.md`](synthetic_examples/README.md).
 
 ```bash
 python synthetic_examples/smoke_test.py
 ```
-
-The smoke test checks shapes and model forward execution, **not** accuracy, AUROC, calibration or the scientific conclusions. See [`synthetic_examples/README.md`](synthetic_examples/README.md).
 
 ## Model and experiment workflow
 

@@ -1,4 +1,3 @@
-"""Generate demonstrably fake MIRACLE-C-shaped data; NEVER use for research claims."""
 import csv
 import json
 import os
@@ -78,4 +77,5 @@ def main():
     (BASE/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('Generated',sum(sizes.values()),'synthetic example rows with 1024-element embedding tensors.')
 
-if __name__ == '__main__':main()
+if __name__ == '__main__':
+    main()

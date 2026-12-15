@@ -1,4 +1,3 @@
-"""Check synthetic example schema and one MIRACLE-C forward pass. NO clinical metrics."""
 from pathlib import Path
 import csv
 import sys
@@ -36,4 +35,5 @@ def main():
     print('PASS: 56 synthetic rows, correct 17/113/1024 dimensions, CPU model forward pass, finite probabilities.')
     print('NOT a validation of numerical accuracy, preprocessing fidelity or clinical results.')
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
