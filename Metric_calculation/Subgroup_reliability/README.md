@@ -1,4 +1,4 @@
-## Subgroup reliability analysis
+## Subgroup Reliability Analysis
 
 This directory contains the evaluation pipeline for assessing MIRACLE-C and comparator models across clinically relevant patient subgroups in the held-out, outcome enriched test split. The analysis examines discrimination, probability accuracy, calibration and clinical decision utility, together with sampling uncertainty and paired model differences.
 
